@@ -423,6 +423,10 @@
 }
 
 .sonde-static-footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.25rem;
   margin-bottom: 0.5rem;
 }
 
@@ -435,6 +439,92 @@
   margin: 0;
   font-size: 0.85rem;
   opacity: 0.8;
+}
+
+/* ─── Analytics consent (packages/renderer/src/reports/daylightConsent.tsx) ───
+ * The footer's "Analytics choice" and "Reset remembered preferences" controls
+ * read as footer links, and the banner sits over the bottom of the page until
+ * the visitor chooses. The banner script pads the page by the banner's height
+ * so nothing stays hidden under it. */
+.daylight-consent-open,
+.daylight-preference-reset {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* `:not([hidden])`: the static homepage and methodology page load no base `[hidden]` rule, so an unqualified
+   `display` here would show the confirmation before any reset. */
+.daylight-preference-reset-done:not([hidden]) {
+  display: block;
+}
+
+.daylight-preference-reset-done {
+  margin: 0.5rem auto 0;
+  max-width: 45rem;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.daylight-consent-banner {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 60;
+  max-height: 50vh;
+  overflow-y: auto;
+  padding: 1rem 1.5rem;
+  background: var(--sonde-color-surface);
+  color: var(--sonde-color-text);
+  border-top: 1px solid var(--sonde-color-border);
+}
+
+.daylight-consent-banner-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.25rem;
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.daylight-consent-banner-row p {
+  margin: 0;
+  max-width: 45rem;
+  font-size: 0.9rem;
+  color: var(--sonde-color-text-muted);
+}
+
+.daylight-consent-banner-actions {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.daylight-consent-banner-actions button {
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--sonde-color-border);
+  border-radius: 6px;
+  background: var(--sonde-color-surface);
+  color: var(--sonde-color-text);
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+@media print {
+  .daylight-consent-banner,
+  .daylight-consent-open,
+  .daylight-preference-reset,
+  .daylight-preference-reset-done {
+    display: none;
+  }
 }
 
 .leaderboard-cards {
